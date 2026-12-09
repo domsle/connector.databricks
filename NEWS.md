@@ -1,5 +1,7 @@
 # connector.databricks (development version)
 
+* Requires connector >= 1.2.0. Its new `list_columns_cnt()` works with `ConnectorDatabricksTable` and `ConnectorDatabricksSQL`: one query on `<catalog>.information_schema.columns`, scoped by the connector's `catalog` and `schema`.
+
 # connector.databricks 0.2.0
 
 * Add new class `ConnectorDatabricksSQL` which uses `brickster::DatabricksSQL()` as a driver.
