@@ -45,9 +45,10 @@ for (class in c("ConnectorDatabricksTable", "ConnectorDatabricksSQL")) {
     cnt <- dummy_dbi_connector(class)
     sql <- local_catalog_query()
 
-    connector::list_columns_cnt(cnt, c("adsl", "adae")) |>
+    # Users often write "ADSL" for the table `adsl`: it is returned as requested
+    connector::list_columns_cnt(cnt, c("ADSL", "adae")) |>
       expect_equal(data.frame(
-        table_name = c("adsl", "adsl", "adae"),
+        table_name = c("ADSL", "ADSL", "adae"),
         column_name = c("USUBJID", "AGE", "AETERM")
       ))
 
@@ -57,13 +58,17 @@ for (class in c("ConnectorDatabricksTable", "ConnectorDatabricksSQL")) {
       'FROM "dummy_catalog"."information_schema"."columns" WHERE',
       fixed = TRUE
     )
-    # The schema field is matched ignoring case
+    # The schema field and the table names are matched ignoring case
     expect_match(
       sql$queries,
       "LOWER(table_schema) IN ('dummy_schema')",
       fixed = TRUE
     )
-    expect_match(sql$queries, "table_name IN ('adsl', 'adae')", fixed = TRUE)
+    expect_match(
+      sql$queries,
+      "LOWER(table_name) IN ('adsl', 'adae')",
+      fixed = TRUE
+    )
   })
 }
 
